@@ -16,3 +16,4 @@ Samples system totals at one-second intervals. The 40-column trace keeps bounded
 ## Development
 
 Run `cargo test` for regression checks and `cargo run -- --help` for this guide. MIT licensed.
+Use cargo run -- json for a single machine-readable sample with CPU percent and memory bytes.

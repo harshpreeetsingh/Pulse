@@ -13,7 +13,10 @@ fn mark(p: f32) -> char {
     ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'][(p.clamp(0., 100.) * 0.07).round() as usize]
 }
 fn run(a: &[String]) -> Result<()> {
-    ensure!(matches!(a[0].as_str(), "live" | "once"), "see --help");
+    ensure!(
+        a.len() == 1 && matches!(a[0].as_str(), "live" | "once" | "json"),
+        "see --help"
+    );
     let mut sys = System::new();
     sys.refresh_cpu_usage();
     let mut history = [[' '; 40]; 2];
@@ -25,6 +28,15 @@ fn run(a: &[String]) -> Result<()> {
             sys.global_cpu_usage(),
             100. * sys.used_memory() as f32 / sys.total_memory().max(1) as f32,
         ];
+        if a[0] == "json" {
+            println!(
+                "{{\"cpu_percent\":{:.2},\"used_bytes\":{},\"total_bytes\":{}}}",
+                values[0],
+                sys.used_memory(),
+                sys.total_memory()
+            );
+            return Ok(());
+        }
         if a[0] == "live" {
             print!("\x1b[2J\x1b[H")
         }
