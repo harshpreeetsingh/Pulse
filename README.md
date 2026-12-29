@@ -17,3 +17,7 @@ Samples system totals at one-second intervals. The 40-column trace keeps bounded
 
 Run `cargo test` for regression checks and `cargo run -- --help` for this guide. MIT licensed.
 Use cargo run -- json for a single machine-readable sample with CPU percent and memory bytes.
+
+## Community
+
+[Join the Discord](https://discord.gg/yzRuSd8bgT) for setup help, troubleshooting and ideas. Mention **Pulse** in **#app-support**. Use GitHub Issues for reproducible bugs and report security concerns privately.
